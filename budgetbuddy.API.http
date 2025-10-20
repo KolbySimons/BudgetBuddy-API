@@ -1,0 +1,28 @@
+@host = https://localhost:7078
+
+### Register a new user
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+    "email": "yack2@example.com",
+    "userName": "yack2",
+    "firstName": "Yakov",
+    "lastName": "Smirnoff",
+    "displayName": "Yack",
+    "password": "YourP@ssw0rd123",
+    "confirmPassword": "YourP@ssw0rd123"
+}
+
+### Login with the new user
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+    "emailOrUsername": "yack2",
+    "password": "YourP@ssw0rd123",
+    "rememberMe": true
+}
+
+### Get current user profile
+GET {{host}}/api/auth/me
