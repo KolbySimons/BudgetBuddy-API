@@ -1,0 +1,136 @@
+### Variables
+@host = https://localhost:7078
+@contentType = application/json
+
+### Create Expense Transaction
+POST {{host}}/api/transactions
+Content-Type: {{contentType}}
+
+{
+    "categoryId": "11111111-1111-1111-1111-111111111111",
+    "amount": 150.75,
+    "description": "Weekly grocery shopping",
+    "transactionDate": "2025-10-19T15:30:00Z",
+    "type": 0,
+    "notes": "Walmart groceries for the week"
+}
+
+### Create Income Transaction
+POST {{host}}/api/transactions
+Content-Type: {{contentType}}
+
+{
+    "categoryId": "99999999-9999-9999-9999-999999999999",
+    "amount": 3500.00,
+    "description": "Bi-weekly salary deposit",
+    "transactionDate": "2025-10-15T00:00:00Z",
+    "type": 1,
+    "notes": "Mid-month paycheck"
+}
+
+### Get All Transactions
+GET {{host}}/api/transactions
+
+### Get Recent Transactions
+GET {{host}}/api/transactions/recent
+
+### Get Transaction By Id
+GET {{host}}/api/transactions/{{transactionId}}
+
+### Filter Transactions
+POST {{host}}/api/transactions/filter
+Content-Type: {{contentType}}
+
+{
+    "categoryId": "11111111-1111-1111-1111-111111111111",
+    "type": 0,
+    "startDate": "2025-10-01T00:00:00Z",
+    "endDate": "2025-10-31T23:59:59Z",
+    "pageNumber": 1,
+    "pageSize": 10
+}
+
+### Get Transaction Statistics
+GET {{host}}/api/transactions/stats
+
+### Update Transaction
+PUT {{host}}/api/transactions/{{transactionId}}
+Content-Type: {{contentType}}
+
+{
+    "categoryId": "11111111-1111-1111-1111-111111111111",
+    "amount": 160.25,
+    "description": "Updated grocery shopping",
+    "transactionDate": "2025-10-19T15:30:00Z",
+    "type": 0,
+    "notes": "Updated amount for additional items"
+}
+
+### Delete Transaction
+DELETE {{host}}/api/transactions/{{transactionId}}
+
+### Test Cases for Validation
+
+### Test Invalid Amount (Negative)
+POST {{host}}/api/transactions
+Content-Type: {{contentType}}
+
+{
+    "categoryId": "11111111-1111-1111-1111-111111111111",
+    "amount": -50.00,
+    "description": "Invalid amount test",
+    "transactionDate": "2025-10-20T00:00:00Z",
+    "type": 0,
+    "notes": "Should fail validation"
+}
+
+### Test Missing Required Fields
+POST {{host}}/api/transactions
+Content-Type: {{contentType}}
+
+{
+    "amount": 50.00,
+    "type": 0
+}
+
+### Filter by Category Only
+POST {{host}}/api/transactions/filter
+Content-Type: {{contentType}}
+
+{
+    "categoryId": "11111111-1111-1111-1111-111111111111",
+    "pageNumber": 1,
+    "pageSize": 10
+}
+
+### Filter by Date Range Only
+POST {{host}}/api/transactions/filter
+Content-Type: {{contentType}}
+
+{
+    "startDate": "2025-10-01T00:00:00Z",
+    "endDate": "2025-10-31T23:59:59Z",
+    "pageNumber": 1,
+    "pageSize": 10
+}
+
+### Filter by Transaction Type Only
+POST {{host}}/api/transactions/filter
+Content-Type: {{contentType}}
+
+{
+    "type": 1,
+    "pageNumber": 1,
+    "pageSize": 10
+}
+
+# Notes:
+# - Replace {{transactionId}} with an actual transaction ID after creating transactions
+# - Category IDs are from your seed data:
+#   * 11111111-1111-1111-1111-111111111111 = Groceries (Expense)
+#   * 99999999-9999-9999-9999-999999999999 = Salary (Income)
+# - Transaction Types:
+#   * 0 = Expense
+#   * 1 = Income
+# - All dates are in UTC
+# - Amounts are decimal with 2 decimal places

@@ -1,0 +1,103 @@
+### Create Monthly Budget
+POST {{host}}/api/budgets
+Content-Type: application/json
+
+{
+    "name": "Monthly Essentials",
+    "totalAmount": 3000.00,
+    "period": 0, // Monthly
+    "startDate": "2025-10-01T00:00:00Z",
+    "endDate": "2025-10-31T23:59:59Z",
+    "description": "Essential monthly expenses including rent, utilities, groceries",
+    "isActive": true,
+    "categoryAllocations": [
+        {
+            "categoryId": "22222222-2222-2222-2222-222222222222", 
+            "allocatedAmount": 1500.00
+        },
+        {
+            "categoryId": "11111111-1111-1111-1111-111111111111", 
+            "allocatedAmount": 300.00
+        },
+        
+    ]
+}
+
+### Create Annual Budget
+POST {{host}}/api/budgets
+Content-Type: application/json
+
+{
+    "name": "Annual Savings Plan",
+    "totalAmount": 12000.00,
+    "period": 2, // Yearly
+    "startDate": "2025-01-01T00:00:00Z",
+    "endDate": "2025-12-31T23:59:59Z",
+    "description": "Annual savings and investment allocations",
+    "isActive": true,
+    "categoryAllocations": [
+        {
+            "categoryId": "550e8400-e29b-41d4-a716-446655440005", // Emergency Fund
+            "allocatedAmount": 6000.00
+        },
+        {
+            "categoryId": "550e8400-e29b-41d4-a716-446655440006", // Investments
+            "allocatedAmount": 4000.00
+        },
+        {
+            "categoryId": "550e8400-e29b-41d4-a716-446655440007", // Vacation Fund
+            "allocatedAmount": 2000.00
+        }
+    ]
+}
+
+### Create Weekly Budget
+POST {{host}}/api/budgets
+Content-Type: application/json
+
+{
+    "name": "Weekly Discretionary",
+    "totalAmount": 200.00,
+    "period": 1, // Weekly
+    "startDate": "2025-10-20T00:00:00Z",
+    "endDate": "2025-10-26T23:59:59Z",
+    "description": "Weekly discretionary spending budget",
+    "isActive": true,
+    "categoryAllocations": [
+        {
+            "categoryId": "550e8400-e29b-41d4-a716-446655440008", // Entertainment
+            "allocatedAmount": 100.00
+        },
+        {
+            "categoryId": "550e8400-e29b-41d4-a716-446655440009", // Dining Out
+            "allocatedAmount": 75.00
+        },
+        {
+            "categoryId": "550e8400-e29b-41d4-a716-446655440010", // Shopping
+            "allocatedAmount": 25.00
+        }
+    ]
+}
+
+### Test Invalid Budget (Validation Test)
+POST {{host}}/api/budgets
+Content-Type: application/json
+
+{
+    "name": "",
+    "totalAmount": -100.00,
+    "period": 5, // Invalid period
+    "startDate": "2025-10-20T00:00:00Z",
+    "endDate": "2025-10-19T23:59:59Z", // End date before start date
+    "description": null,
+    "isActive": true,
+    "categoryAllocations": [
+        {
+            "categoryId": "invalid-uuid",
+            "allocatedAmount": -50.00
+        }
+    ]
+}
+
+### Variables for environment
+@host = https://localhost:5001
