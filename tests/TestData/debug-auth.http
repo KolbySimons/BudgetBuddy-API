@@ -1,0 +1,50 @@
+### Debug: Get All Users (check user data)
+GET http://localhost:5279/api/debug/users
+
+### Debug: Check Specific User
+GET http://localhost:5279/api/debug/user/demo@budgetbuddy.com
+
+### Debug: Check Specific User (created account)
+GET http://localhost:5279/api/debug/user/test@example.com
+
+### Debug: Check Authentication Status
+GET http://localhost:5279/api/debug/auth-status
+
+### Debug: Test Password Verification
+POST http://localhost:5279/api/debug/test-password
+Content-Type: application/json
+
+{
+    "emailOrUsername": "test@example.com",
+    "password": "Test123!"
+}
+
+### Test Registration (debug version)
+POST http://localhost:5279/api/auth/register
+Content-Type: application/json
+
+{
+    "email": "debug@test.com",
+    "userName": "debuguser",
+    "firstName": "Debug",
+    "lastName": "Test",
+    "displayName": "Debug Test",
+    "password": "Debug123!",
+    "confirmPassword": "Debug123!"
+}
+
+### Test Login with Debug User
+POST http://localhost:5279/api/auth/login
+Content-Type: application/json
+
+{
+    "emailOrUsername": "debug@test.com",
+    "password": "Debug123!",
+    "rememberMe": false
+}
+
+### Check Authentication Status
+GET http://localhost:5279/api/auth/me
+
+### Test Logout
+POST http://localhost:5279/api/auth/logout

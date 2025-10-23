@@ -13,13 +13,15 @@ namespace budgetbuddy.API.Helpers
         public static Guid GetUserId(ClaimsPrincipal user)
         {
             var userIdClaim = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdClaim))
+                throw new UnauthorizedAccessException("User ID not found in claims");
             return Guid.Parse(userIdClaim);
         }
 
         /// <summary>
         /// Get user email from current user claims
         /// </summary>
-        public static string GetUserEmail(ClaimsPrincipal user)
+        public static string? GetUserEmail(ClaimsPrincipal user)
         {
             return user.FindFirst(ClaimTypes.Email)?.Value;
         }

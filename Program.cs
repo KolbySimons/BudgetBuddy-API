@@ -28,8 +28,12 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     {
         options.Cookie.Name = "BudgetBuddy.Auth";
         options.Cookie.HttpOnly = true; // Prevents JavaScript access (XSS protection)
-        options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // HTTPS only in production
-        options.Cookie.SameSite = SameSiteMode.Strict; // CSRF protection
+        options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+            ? CookieSecurePolicy.None
+            : CookieSecurePolicy.Always; // Allow HTTP in development, HTTPS in production
+        options.Cookie.SameSite = builder.Environment.IsDevelopment()
+            ? SameSiteMode.Lax
+            : SameSiteMode.Strict; // More flexible in development
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true; // Refresh cookie on activity
 
@@ -75,8 +79,9 @@ using (var scope = app.Services.CreateScope())
         if (app.Environment.IsDevelopment())
         {
             var context = services.GetRequiredService<ApplicationDbContext>();
-            // Demo password: Demo@123
-            await DbInitializer.SeedDemoDataAsync(context, "$2a$11$8H8rMZ5kHJQsBqO3CTxokuLYPR6edVS1K0pmDIagcaWbUkt/cUX.y");
+            // Demo password: Demo@123 - using proper PBKDF2 hash
+            var demoPasswordHash = budgetbuddy.API.Helpers.PasswordHelper.HashPassword("Demo@123");
+            await DbInitializer.SeedDemoDataAsync(context, demoPasswordHash);
         }
     }
     catch (Exception ex)
@@ -93,7 +98,11 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// Only redirect to HTTPS in production
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseCors("AllowReactApp");
 

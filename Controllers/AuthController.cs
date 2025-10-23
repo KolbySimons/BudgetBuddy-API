@@ -17,10 +17,12 @@ namespace BudgetBuddy.API.Controllers
     public class AuthController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
+        private readonly ILogger<AuthController> _logger;
 
-        public AuthController(ApplicationDbContext context)
+        public AuthController(ApplicationDbContext context, ILogger<AuthController> logger)
         {
             _context = context;
+            _logger = logger;
         }
 
         /// <summary>
@@ -86,12 +88,43 @@ namespace BudgetBuddy.API.Controllers
         [HttpPost("login")]
         public async Task<ActionResult<ApiResponseDto<UserDto>>> Login(LoginDto dto)
         {
+            _logger.LogInformation("Login attempt for: {EmailOrUsername}", dto.EmailOrUsername);
+
             // Find user
             var user = await _context.Users
                 .FirstOrDefaultAsync(u => u.Email == dto.EmailOrUsername || u.UserName == dto.EmailOrUsername);
 
-            if (user == null || string.IsNullOrEmpty(user.PasswordHash) || !PasswordHelper.VerifyPassword(dto.Password, user.PasswordHash))
+            if (user == null)
+            {
+                _logger.LogWarning("User not found: {EmailOrUsername}", dto.EmailOrUsername);
                 return Unauthorized(ApiResponseDto<UserDto>.ErrorResponse("Invalid credentials", "Invalid credentials"));
+            }
+
+            _logger.LogInformation("User found: {UserId}, HasPassword: {HasPassword}", user.Id, !string.IsNullOrEmpty(user.PasswordHash));
+
+            if (string.IsNullOrEmpty(user.PasswordHash))
+            {
+                _logger.LogWarning("User has no password hash: {UserId}", user.Id);
+                return Unauthorized(ApiResponseDto<UserDto>.ErrorResponse("Invalid credentials", "Invalid credentials"));
+            }
+
+            bool passwordValid = false;
+            try
+            {
+                passwordValid = PasswordHelper.VerifyPassword(dto.Password, user.PasswordHash);
+                _logger.LogInformation("Password verification result: {IsValid} for user: {UserId}", passwordValid, user.Id);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Password verification failed for user: {UserId}", user.Id);
+                return Unauthorized(ApiResponseDto<UserDto>.ErrorResponse("Invalid credentials", "Invalid credentials"));
+            }
+
+            if (!passwordValid)
+            {
+                _logger.LogWarning("Invalid password for user: {UserId}", user.Id);
+                return Unauthorized(ApiResponseDto<UserDto>.ErrorResponse("Invalid credentials", "Invalid credentials"));
+            }
 
             // Sign in
             var claims = new List<Claim>
@@ -108,10 +141,20 @@ namespace BudgetBuddy.API.Controllers
                 ExpiresUtc = dto.RememberMe ? DateTimeOffset.UtcNow.AddDays(30) : DateTimeOffset.UtcNow.AddHours(8)
             };
 
-            await HttpContext.SignInAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(identity),
-                properties);
+            try
+            {
+                await HttpContext.SignInAsync(
+                    CookieAuthenticationDefaults.AuthenticationScheme,
+                    new ClaimsPrincipal(identity),
+                    properties);
+
+                _logger.LogInformation("User signed in successfully: {UserId}", user.Id);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to sign in user: {UserId}", user.Id);
+                return StatusCode(500, ApiResponseDto<UserDto>.ErrorResponse("Login failed", "Internal server error"));
+            }
 
             var userDto = new UserDto
             {
@@ -124,6 +167,7 @@ namespace BudgetBuddy.API.Controllers
                 CreatedAt = user.CreatedAt
             };
 
+            _logger.LogInformation("Login successful for user: {UserId}", user.Id);
             return Ok(ApiResponseDto<UserDto>.SuccessResponse(userDto, "Login successful"));
         }
 

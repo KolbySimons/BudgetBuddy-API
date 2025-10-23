@@ -106,6 +106,8 @@ namespace budgetbuddy.API.Data
                 Id = Guid.NewGuid(),
                 Email = "demo@budgetbuddy.com",
                 UserName = "demouser",
+                FirstName = "Demo",
+                LastName = "User",
                 DisplayName = "Demo User",
                 PasswordHash = passwordHash, // This should be a properly hashed password
                 CreatedAt = DateTime.UtcNow
