@@ -25,9 +25,9 @@ namespace BudgetBuddy.API.Controllers
             _logger = logger;
         }
 
-        /// <summary>
+
         /// Register a new user
-        /// </summary>
+
         [HttpPost("register")]
         public async Task<ActionResult<ApiResponseDto<UserDto>>> Register(RegisterDto dto)
         {
@@ -82,9 +82,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<UserDto>.SuccessResponse(userDto, "Registration successful"));
         }
 
-        /// <summary>
+
         /// Login
-        /// </summary>
+
         [HttpPost("login")]
         public async Task<ActionResult<ApiResponseDto<UserDto>>> Login(LoginDto dto)
         {
@@ -171,9 +171,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<UserDto>.SuccessResponse(userDto, "Login successful"));
         }
 
-        /// <summary>
+
         /// Logout
-        /// </summary>
+
         [HttpPost("logout")]
         [Authorize]
         public async Task<ActionResult<ApiResponseDto<object?>>> Logout()
@@ -182,9 +182,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<object?>.SuccessResponse(null, "Logout successful"));
         }
 
-        /// <summary>
+
         /// Get current user
-        /// </summary>
+
         [HttpGet("me")]
         [Authorize]
         public async Task<ActionResult<ApiResponseDto<UserDto>>> GetCurrentUser()

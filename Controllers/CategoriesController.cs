@@ -19,9 +19,9 @@ namespace BudgetBuddy.API.Controllers
             _categoryService = categoryService;
         }
 
-        /// <summary>
+
         /// Get all categories
-        /// </summary>
+
         [HttpGet]
         public async Task<ActionResult<ApiResponseDto<List<CategoryDto>>>> GetAllCategories()
         {
@@ -29,9 +29,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<List<CategoryDto>>.SuccessResponse(categories));
         }
 
-        /// <summary>
+
         /// Get categories by type (expense or income)
-        /// </summary>
+
         [HttpGet("type/{type}")]
         public async Task<ActionResult<ApiResponseDto<List<CategoryDto>>>> GetCategoriesByType(CategoryType type)
         {
@@ -39,9 +39,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<List<CategoryDto>>.SuccessResponse(categories));
         }
 
-        /// <summary>
+
         /// Get expense categories only
-        /// </summary>
+
         [HttpGet("expenses")]
         public async Task<ActionResult<ApiResponseDto<List<CategoryDto>>>> GetExpenseCategories()
         {
@@ -49,9 +49,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<List<CategoryDto>>.SuccessResponse(categories));
         }
 
-        /// <summary>
+
         /// Get income categories only
-        /// </summary>
+
         [HttpGet("income")]
         public async Task<ActionResult<ApiResponseDto<List<CategoryDto>>>> GetIncomeCategories()
         {
@@ -59,9 +59,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<List<CategoryDto>>.SuccessResponse(categories));
         }
 
-        /// <summary>
+
         /// Get system categories
-        /// </summary>
+
         [HttpGet("system")]
         public async Task<ActionResult<ApiResponseDto<List<CategoryDto>>>> GetSystemCategories()
         {
@@ -69,9 +69,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<List<CategoryDto>>.SuccessResponse(categories));
         }
 
-        /// <summary>
+
         /// Get custom categories
-        /// </summary>
+
         [HttpGet("custom")]
         public async Task<ActionResult<ApiResponseDto<List<CategoryDto>>>> GetCustomCategories()
         {
@@ -79,9 +79,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<List<CategoryDto>>.SuccessResponse(categories));
         }
 
-        /// <summary>
+
         /// Get single category by ID
-        /// </summary>
+
         [HttpGet("{id}")]
         public async Task<ActionResult<ApiResponseDto<CategoryDto>>> GetCategoryById(Guid id)
         {
@@ -93,9 +93,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<CategoryDto>.SuccessResponse(category));
         }
 
-        /// <summary>
+
         /// Create new custom category
-        /// </summary>
+
         [HttpPost]
         public async Task<ActionResult<ApiResponseDto<CategoryDto>>> CreateCategory(CreateCategoryDto dto)
         {
@@ -112,9 +112,9 @@ namespace BudgetBuddy.API.Controllers
                 ApiResponseDto<CategoryDto>.SuccessResponse(category, "Category created successfully"));
         }
 
-        /// <summary>
+
         /// Update custom category (system categories cannot be updated)
-        /// </summary>
+
         [HttpPut("{id}")]
         public async Task<ActionResult<ApiResponseDto<CategoryDto>>> UpdateCategory(Guid id, UpdateCategoryDto dto)
         {
@@ -128,9 +128,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<CategoryDto>.SuccessResponse(category, "Category updated successfully"));
         }
 
-        /// <summary>
+
         /// Delete custom category (system categories and categories in use cannot be deleted)
-        /// </summary>
+
         [HttpDelete("{id}")]
         public async Task<ActionResult<ApiResponseDto<object>>> DeleteCategory(Guid id)
         {
@@ -144,9 +144,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<object>.SuccessResponse(null, "Category deleted successfully"));
         }
 
-        /// <summary>
+
         /// Check if category is in use
-        /// </summary>
+
         [HttpGet("{id}/in-use")]
         public async Task<ActionResult<ApiResponseDto<object>>> IsCategoryInUse(Guid id)
         {

@@ -19,9 +19,9 @@ namespace BudgetBuddy.API.Controllers
             _budgetService = budgetService;
         }
 
-        /// <summary>
+
         /// Get all budgets for current user
-        /// </summary>
+
         [HttpGet]
         public async Task<ActionResult<ApiResponseDto<List<BudgetDto>>>> GetMyBudgets()
         {
@@ -31,9 +31,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<List<BudgetDto>>.SuccessResponse(budgets));
         }
 
-        /// <summary>
+
         /// Get active budgets only
-        /// </summary>
+
         [HttpGet("active")]
         public async Task<ActionResult<ApiResponseDto<List<BudgetSummaryDto>>>> GetActiveBudgets()
         {
@@ -43,9 +43,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<List<BudgetSummaryDto>>.SuccessResponse(budgets));
         }
 
-        /// <summary>
+
         /// Get single budget by ID
-        /// </summary>
+
         [HttpGet("{id}")]
         public async Task<ActionResult<ApiResponseDto<BudgetDto>>> GetBudgetById(Guid id)
         {
@@ -58,9 +58,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<BudgetDto>.SuccessResponse(budget));
         }
 
-        /// <summary>
+
         /// Get budget with visualization data
-        /// </summary>
+
         [HttpGet("{id}/visualization")]
         public async Task<ActionResult<ApiResponseDto<BudgetVisualizationDto>>> GetBudgetVisualization(Guid id)
         {
@@ -73,9 +73,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<BudgetVisualizationDto>.SuccessResponse(visualization));
         }
 
-        /// <summary>
+
         /// Create new budget
-        /// </summary>
+
         [HttpPost]
         public async Task<ActionResult<ApiResponseDto<BudgetDto>>> CreateBudget(CreateBudgetDto dto)
         {
@@ -91,9 +91,9 @@ namespace BudgetBuddy.API.Controllers
                 ApiResponseDto<BudgetDto>.SuccessResponse(budget, "Budget created successfully"));
         }
 
-        /// <summary>
+
         /// Update budget
-        /// </summary>
+
         [HttpPut("{id}")]
         public async Task<ActionResult<ApiResponseDto<BudgetDto>>> UpdateBudget(Guid id, UpdateBudgetDto dto)
         {
@@ -106,9 +106,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<BudgetDto>.SuccessResponse(budget, "Budget updated successfully"));
         }
 
-        /// <summary>
+
         /// Delete budget
-        /// </summary>
+
         [HttpDelete("{id}")]
         public async Task<ActionResult<ApiResponseDto<object?>>> DeleteBudget(Guid id)
         {
@@ -121,9 +121,9 @@ namespace BudgetBuddy.API.Controllers
             return Ok(ApiResponseDto<object?>.SuccessResponse(null, "Budget deleted successfully"));
         }
 
-        /// <summary>
+
         /// Recalculate spent amounts for a budget
-        /// </summary>
+
         [HttpPost("{id}/recalculate")]
         public async Task<ActionResult<ApiResponseDto<object?>>> RecalculateSpentAmounts(Guid id)
         {
